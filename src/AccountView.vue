@@ -27,10 +27,16 @@
 -->
 
 <script>
+import Unit from './unit.js'
+
+
 function copy_config(config = {}) {
+  let columns = (config.columns || []).filter(Unit.has_field)
+  if (!columns.length) columns = Unit.default_columns
+
   return {
     dark:              config.dark,
-    columns:           (config.columns || []).concat([]),
+    columns:           columns.concat([]),
     wide:              !!config.wide,
     compact:           !!config.compact,
     hide_empty_groups: !!config.hide_empty_groups,
